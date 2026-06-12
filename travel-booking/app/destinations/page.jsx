@@ -1,131 +1,194 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
-const initialDestinations = [
+// Tableau de données contenant toutes tes destinations réelles
+const ALL_DESTINATIONS = [
   {
     id: 1,
     name: "Paris",
-    country: "France",
-    price: "1200 DT",
+    country: "FRANCE",
     description: "La ville de l'amour, de la culture et de la gastronomie d'exception.",
-    // Nouvelle image de Paris testée et validée
-    image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600",
+    price: "1500 DT",
+    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80",
+    tags: ["paris", "france", "europe"]
   },
   {
     id: 2,
     name: "Dubaï",
-    country: "Émirats Arabes Unis",
-    price: "1800 DT",
+    country: "ÉMIRATS ARABES UNIS",
     description: "Une oasis futuriste mêlant gratte-ciels vertigineux et désert doré.",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80",
+    price: "2500 DT",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+    tags: ["dubai", "emirats arabes unis", "uae", "moyen orient"]
   },
   {
     id: 3,
     name: "Istanbul",
-    country: "Turquie",
-    price: "900 DT",
+    country: "TURQUIE",
     description: "Une magnifique cité historique reliant majestueusement l'Europe et l'Asie.",
-    image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80",
+    price: "1200 DT",
+    image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80",
+    tags: ["istanbul", "turquie", "turkey", "asia", "europe"]
   },
   {
     id: 4,
     name: "Lisbonne",
-    country: "Portugal",
+    country: "PORTUGAL",
+    description: "Une ville côtière vallonnée, célèbre pour ses façades en azulejos.",
     price: "1100 DT",
-    description: "Une ville côtière vallonnée, célèbre pour ses tramways jaunes et sa musique Fado.",
-    // Nouvelle image de Lisbonne
-    image: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=600",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80",
+    tags: ["lisbonne", "lisbon", "portugal", "europe"]
   },
   {
     id: 5,
     name: "Barcelone",
-    country: "Spain",
+    country: "SPAIN",
+    description: "Une ville d'art et de plage incontournable, connue pour la Sagrada Família.",
     price: "1300 DT",
-    description: "Une ville d'art et de plage incontournable, connue pour la Sagrada Família et ses tapas.",
-    // Nouvelle image de Barcelone
-    image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600",
+    image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=800&q=80",
+    tags: ["barcelone", "barcelona", "spain", "espagne", "europe"]
   },
-  
+  {
+    id: 6,
+    name: "Rome",
+    country: "ITALY",
+    description: "Explorez le Colisée, la fontaine de Trevi et savourez la Dolce Vita italienne.",
+    price: "1400 DT",
+    image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
+    tags: ["rome", "roma", "italy", "italie", "europe"]
+  },
+  {
+    id: 7,
+    name: "Le Caire",
+    country: "EGYPT",
+    description: "Contemplez les majestueuses pyramides de Gizeh et l'histoire des Pharaons.",
+    price: "1150 DT",
+    image: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=80",
+    tags: ["le caire", "cairo", "egypt", "egypte", "pyramides", "afrique"]
+  }
 ];
 
-export default function Destinations() {
-  const [search, setSearch] = useState("");
+// Sous-composant pour gérer la recherche avec useSearchParams (requis par Next.js)
+function DestinationsContent() {
+  const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredDestinations = initialDestinations.filter((dest) =>
-    dest.name.toLowerCase().includes(search.toLowerCase()) ||
-    dest.country.toLowerCase().includes(search.toLowerCase())
-  );
+  // Écoute les changements de l'URL pour pré-remplir la barre de recherche
+  useEffect(() => {
+    const query = searchParams.get("query");
+    if (query) {
+      setSearchQuery(query);
+    }
+  }, [searchParams]);
+
+  // Filtrage dynamique selon la saisie ou la provenance de l'accueil
+  const filteredDestinations = ALL_DESTINATIONS.filter((destination) => {
+    const query = searchQuery.toLowerCase();
+    return (
+      destination.name.toLowerCase().includes(query) ||
+      destination.country.toLowerCase().includes(query) ||
+      destination.tags.some(tag => tag.includes(query))
+    );
+  });
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      <div className="text-center max-w-xl mx-auto mb-12">
-        <h1 className="text-3xl font-extrabold text-slate-800 mb-4">
+    <>
+      {/* En-tête avec la barre de recherche */}
+      <div className="text-center pt-10 pb-12 max-w-2xl mx-auto px-6">
+        <h1 className="text-3xl md:text-4xl font-black text-slate-800 flex items-center justify-center gap-2 mb-3">
           🌍 Explorez nos Destinations
         </h1>
-        <p className="text-slate-600 mb-6">
+        <p className="text-slate-500 text-sm md:text-base mb-8">
           Trouvez l'endroit idéal pour vos prochaines vacances au meilleur prix.
         </p>
-        
-        <div className="relative">
+
+        {/* Barre de recherche connectée */}
+        <div className="relative max-w-xl mx-auto shadow-md rounded-2xl bg-white border border-slate-200 focus-within:border-blue-400 transition-all p-1.5 flex items-center">
           <input
             type="text"
-            placeholder="Où voulez-vous aller ? (ex: Paris, Turquie...)"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-5 pr-12 py-3 border border-slate-300 rounded-full text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition"
+            placeholder="Où voulez-vous aller ? (ex: Paris, Espagne, Turquie...)"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-4 pr-10 py-3 text-sm font-medium text-slate-700 placeholder:text-slate-400 bg-transparent focus:outline-none"
           />
-          <span className="absolute right-4 top-3.5 text-slate-400">🔍</span>
+          <div className="absolute right-4 text-slate-400 pointer-events-none text-base">
+            🔍
+          </div>
         </div>
       </div>
 
-      {filteredDestinations.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredDestinations.map((dest) => (
-            <div 
-              key={dest.id} 
-              className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col"
-            >
-              <div className="relative h-48 w-full overflow-hidden bg-slate-200">
-                <img 
-                  src={dest.image} 
-                  alt={dest.name}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-4 right-4 bg-blue-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">
-                  💰 {dest.price}
-                </div>
-              </div>
-
-              <div className="p-5 flex-grow flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h2 className="text-xl font-bold text-slate-800">{dest.name}</h2>
-                    <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-md">
-                      {dest.country}
-                    </span>
+      {/* Grille d'affichage des résultats filtrés */}
+      <div className="max-w-7xl mx-auto px-6">
+        {filteredDestinations.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredDestinations.map((dest) => (
+              <div key={dest.id} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 flex flex-col justify-between group hover:shadow-xl transition-all duration-300">
+                
+                {/* Image */}
+                <div className="relative h-56 w-full overflow-hidden">
+                  <img
+                    src={dest.image}
+                    alt={dest.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute top-4 right-4 bg-blue-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-md">
+                    💰 {dest.price}
                   </div>
-                  <p className="text-sm text-slate-600 mb-5">
-                    {dest.description}
-                  </p>
                 </div>
 
-                <Link 
-                  href="/booking"
-                  className="block w-full text-center bg-slate-900 hover:bg-blue-600 text-white font-medium py-2.5 rounded-xl transition-colors duration-200 cursor-pointer"
-                >
-                  Réserver maintenant
-                </Link>
+                {/* Textes */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="text-xl font-bold text-slate-800">{dest.name}</h3>
+                      <span className="bg-slate-100 text-slate-600 font-bold tracking-wider px-2.5 py-1 rounded-md text-[10px]">
+                        {dest.country}
+                      </span>
+                    </div>
+                    <p className="text-slate-500 text-xs md:text-sm leading-relaxed">
+                      {dest.description}
+                    </p>
+                  </div>
+
+                  {/* Bouton d'action dynamique vers la réservation */}
+                  <Link 
+                    href={`/reservation?destination=${encodeURIComponent(dest.name)}&price=${encodeURIComponent(dest.price)}`}
+                    className="w-full bg-slate-900 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition text-xs md:text-sm cursor-pointer shadow-md text-center block"
+                  >
+                    Réserver maintenant
+                  </Link>
+                </div>
+
               </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-12 text-slate-500">
-          Aucune destination ne correspond à votre recherche. 🏖️
-        </div>
-      )}
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12 text-slate-400 font-medium">
+            Confirmez l'orthographe ! Aucune destination trouvée pour "{searchQuery}".
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+// Composant principal encapsulé dans un Suspense pour éviter les erreurs de Build Next.js avec useSearchParams
+export default function Destinations() {
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 pb-20">
+      {/* Bouton de retour */}
+      <div className="max-w-7xl mx-auto px-6 pt-6">
+        <Link href="/" className="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+          ← Back to Home
+        </Link>
+      </div>
+
+      <Suspense fallback={<div className="text-center py-20 text-slate-500">Chargement des destinations...</div>}>
+        <DestinationsContent />
+      </Suspense>
     </div>
   );
 }
