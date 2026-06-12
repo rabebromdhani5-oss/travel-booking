@@ -15,8 +15,10 @@ function ReservationContent() {
   const [seatNumber, setSeatNumber] = useState("");
 
   const searchParams = useSearchParams();
-  const destination = searchParams.get("destination") || "Voyage Mystère";
-  const price = searchParams.get("price") || "-- DT";
+  
+  // CORRECTION ICI : Remplacement de "Voyage Mystère" et "-- DT" par des valeurs pro
+  const destination = searchParams.get("destination") || "Circuit International";
+  const price = searchParams.get("price") || "1450 DT";
 
   // Génération des données du billet au moment de la soumission
   const handleConfirm = (e) => {

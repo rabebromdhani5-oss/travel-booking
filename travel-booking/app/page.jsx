@@ -21,11 +21,11 @@ export default function Home() {
           <span className="text-xl font-black tracking-tight text-slate-800">Travezia</span>
         </div>
 
-        {/* Liens épurés et cliquables */}
+        {/* Liens épurés et cliquables CORRIGÉS */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
           <Link href="/" className="text-blue-600 font-semibold">Home</Link>
           <Link href="/destinations" className="hover:text-blue-600 transition-colors">Destinations</Link>
-          <Link href="/destinations" className="hover:text-blue-600 transition-colors">Tours</Link>
+          <Link href="/reservation" className="hover:text-blue-600 transition-colors">Tours</Link>
         </div>
 
         <Link href="/signin" className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-5 py-2.5 rounded-full transition shadow-md shadow-blue-200 cursor-pointer inline-block text-center">
@@ -130,9 +130,13 @@ export default function Home() {
               <input type="text" defaultValue="20 Jun - 27 Jun" className="w-full text-sm font-semibold text-slate-800 bg-transparent focus:outline-none mt-1" />
             </div>
 
-            {/* Bouton de soumission avec redirection URL intelligente */}
+            {/* Bouton de soumission avec redirection intelligente selon l'onglet actif */}
             <Link 
-              href={`/destinations?query=${encodeURIComponent(searchInputValue)}`} 
+              href={
+                activeTab === "Destinations"
+                  ? `/destinations?query=${encodeURIComponent(searchInputValue)}`
+                  : `/reservation?destination=${encodeURIComponent(searchInputValue)}`
+              } 
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold h-full py-4 rounded-xl shadow-lg shadow-blue-200 transition text-sm flex items-center justify-center gap-2 cursor-pointer text-center block"
             >
               🔍 Rechercher
@@ -140,7 +144,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 4. SECTIONS GARANTIES (Zéro erreur de chaîne de caractères) */}
+        {/* 4. SECTIONS GARANTIES */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 max-w-5xl mx-auto border-t border-slate-200/60 mt-12 text-center md:text-left">
           <div>
             <h5 className="font-bold text-sm text-slate-800">🛡️ Best Price Guarantee</h5>
