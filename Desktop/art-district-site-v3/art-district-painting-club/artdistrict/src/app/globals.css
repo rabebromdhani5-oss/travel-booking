@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --burgundy: #722F37;
+    --burgundy-dark: #5A252C;
+    --gold: #C9A227;
+    --gold-light: #E5C76B;
+    --cream: #FBF8F4;
+    --cream-dark: #F5F0E8;
+    --charcoal: #2D2D2D;
+    --charcoal-light: #4A4A4A;
+    --warm-gray: #8B8178;
+    --terracotta: #C17F59;
+    --sage: #7D8B6A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .text-burgundy { color: var(--burgundy); }
+  .bg-burgundy { background-color: var(--burgundy); }
+  .text-gold { color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .bg-cream { background-color: var(--cream); }
+  .bg-cream-dark { background-color: var(--cream-dark); }
+  .border-burgundy { border-color: var(--burgundy); }
+
+  .btn-primary {
+    background-color: var(--burgundy);
+    color: white;
+    transition: background-color 0.2s;
+  }
+  .btn-primary:hover { background-color: var(--burgundy-dark); }
+
+  .btn-gold {
+    background-color: var(--gold);
+    color: white;
+    transition: background-color 0.2s;
+  }
+  .btn-gold:hover { background-color: #b8911f; }
+
+  .section-padding { padding-top: 6rem; padding-bottom: 6rem; }
+}
